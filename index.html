@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio das Colunas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="jogo">
+
+        <header class="cabecalho">
+            <div class="marca">
+                <div class="icone-marca">
+                    <span></span><span></span>
+                    <span></span><span></span>
+                </div>
+
+                <div>
+                    <h1>Desafio <span>das Colunas</span></h1>
+                    <p>Combine cores. Supere seus limites.</p>
+                </div>
+            </div>
+
+            <div class="jogador-atual">
+                <span class="ponto-online"></span>
+                <span id="nome-exibido">Jogador</span>
+            </div>
+        </header>
+
+        <section class="painel-informacoes">
+
+            <div class="cartao-info">
+                <span class="info-rotulo">PONTUAÇÃO</span>
+                <strong id="pontuacao">0</strong>
+            </div>
+
+            <div class="cartao-info destaque">
+                <span class="info-rotulo">NÍVEL</span>
+                <strong id="nivel">1</strong>
+            </div>
+
+            <div class="cartao-info">
+                <span class="info-rotulo">VELOCIDADE</span>
+                <strong id="velocidade">1</strong>
+            </div>
+
+        </section>
+
+        <section class="area-principal">
+
+            <div class="area-tabuleiro">
+
+                <div class="titulo-tabuleiro">
+                    <span>ÁREA DE JOGO</span>
+                    <span class="indicador">● AO VIVO</span>
+                </div>
+
+                <div class="area-jogo">
+                    <div id="tabuleiro" class="tabuleiro"></div>
+
+                    <div id="tela-inicial" class="sobreposicao">
+                        <div class="icone-inicial">▦</div>
+                        <h2>Preparado para o desafio?</h2>
+                        <p>Digite seu nome para começar a jogar.</p>
+
+                        <input
+                            type="text"
+                            id="nome-jogador"
+                            placeholder="Seu nome ou apelido"
+                            maxlength="18"
+                            autocomplete="nickname"
+                        >
+
+                        <small id="erro-nome" class="erro-nome"></small>
+
+                        <button id="botao-iniciar" class="botao-principal">
+                            Começar partida
+                        </button>
+
+                        <button id="botao-ranking-inicial" class="botao-secundario">
+                            Ver ranking
+                        </button>
+                    </div>
+
+                    <div id="tela-pausa" class="sobreposicao escondido">
+                        <div class="icone-inicial">Ⅱ</div>
+                        <h2>Jogo pausado</h2>
+                        <p>Descanse um pouco. Sua partida está salva nesta tela.</p>
+                        <button id="botao-continuar" class="botao-principal">
+                            Continuar
+                        </button>
+                    </div>
+
+                    <div id="tela-fim" class="sobreposicao escondido">
+                        <div class="icone-inicial">★</div>
+                        <h2>Fim de jogo!</h2>
+                        <p>Boa partida, <span id="nome-final"></span>!</p>
+
+                        <span class="rotulo-final">PONTUAÇÃO FINAL</span>
+                        <strong id="pontuacao-final" class="pontuacao-final">0</strong>
+
+                        <button id="botao-reiniciar" class="botao-principal">
+                            Jogar novamente
+                        </button>
+
+                        <button id="botao-ranking-final" class="botao-secundario">
+                            Ver ranking
+                        </button>
+                    </div>
+
+                    <div id="tela-ranking" class="sobreposicao escondido">
+                        <div class="ranking-cabecalho">
+                            <div class="icone-inicial">♛</div>
+                            <h2>Ranking</h2>
+                            <p>As melhores pontuações deste navegador.</p>
+                        </div>
+
+                        <div id="lista-ranking" class="lista-ranking"></div>
+
+                        <button id="botao-fechar-ranking" class="botao-principal">
+                            Voltar
+                        </button>
+                    </div>
+                </div>
+
+                <p class="legenda-tabuleiro">
+                    Elimine 3 ou mais blocos da mesma cor conectados.
+                </p>
+
+            </div>
+
+            <aside class="painel-lateral">
+
+                <div class="cartao-controles">
+                    <h3>Controles</h3>
+                    <p>Movimente os blocos pelo tabuleiro.</p>
+
+                    <div class="controles">
+                        <button id="esquerda" aria-label="Mover para esquerda">←</button>
+                        <button id="baixo" aria-label="Acelerar queda">↓</button>
+                        <button id="direita" aria-label="Mover para direita">→</button>
+                    </div>
+
+                    <div class="dica-teclado">
+                        <span>←</span> <span>→</span> Mover
+                        <br>
+                        <span>↓</span> Acelerar
+                    </div>
+                </div>
+
+                <div class="cartao-dica">
+                    <span class="dica-icone">✦</span>
+                    <div>
+                        <h3>Dica</h3>
+                        <p>Planeje onde deixar cada bloco para formar combinações e liberar espaço.</p>
+                    </div>
+                </div>
+
+                <button id="botao-pausa" class="botao-pausa" disabled>
+                    Ⅱ &nbsp; Pausar jogo
+                </button>
+
+            </aside>
+
+        </section>
+
+        <footer>
+            <span>DESAFIO DAS COLUNAS</span>
+            <span>Combine • Elimine • Evolua</span>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
